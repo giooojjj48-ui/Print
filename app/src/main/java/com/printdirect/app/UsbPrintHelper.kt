@@ -48,10 +48,7 @@ object UsbPrintHelper {
                     val conn = mgr.openDevice(device) ?: return false
                     return try {
                         conn.claimInterface(intf, true)
-                        val bytes = (text + "
-
-
-").toByteArray(Charsets.UTF_8)
+  val bytes = (text + "\n\n\n").toByteArray(Charsets.UTF_8)
                         val sent = conn.bulkTransfer(ep, bytes, bytes.size, 4000)
                         conn.releaseInterface(intf)
                         conn.close()
